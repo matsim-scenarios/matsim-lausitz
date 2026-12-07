@@ -42,6 +42,8 @@ import org.matsim.run.prepare.PrepareNetwork;
 import org.matsim.run.prepare.PreparePopulation;
 import org.matsim.simwrapper.SimWrapperConfigGroup;
 import org.matsim.simwrapper.SimWrapperModule;
+import org.matsim.smallScaleCommercialTrafficGeneration.GenerateSmallScaleCommercialTrafficDemand;
+import org.matsim.smallScaleCommercialTrafficGeneration.prepare.CreateDataDistributionOfStructureData;
 import org.matsim.vehicles.EngineInformation;
 import org.matsim.vehicles.VehicleType;
 import org.matsim.vehicles.VehicleUtils;
@@ -59,7 +61,7 @@ import java.util.Set;
 		MergePopulations.class, ExtractRelevantFreightTrips.class, DownSamplePopulation.class, ExtractHomeCoordinates.class, CleanNetwork.class,
 		CreateLandUseShp.class, ResolveGridCoordinates.class, FixSubtourModes.class, AdjustActivityToLinkDistances.class, XYToLinks.class,
 		SplitActivityTypesDuration.class, CreateCountsFromBAStData.class, PreparePopulation.class, CleanPopulation.class, PrepareNetwork.class,
-		PrepareDrtScenarioAgents.class
+		PrepareDrtScenarioAgents.class, CreateDataDistributionOfStructureData.class, GenerateSmallScaleCommercialTrafficDemand.class
 })
 @MATSimApplication.Analysis({
 		LinkStats.class, CheckPopulation.class, CommuterAnalysis.class, CommunityFilter.class, DistanceMatrix.class, PublicTransitAnalysis.class
@@ -182,6 +184,7 @@ public class LausitzScenario extends MATSimApplication {
 //		apply inflation factor to distance based fare. fare values are from 10.12.23 / for the whole of 2024.
 //		car cost in this scenario is projected to 2021. Hence, we deflate the pt cost to 2021
 //		according to https://www-genesis.destatis.de/genesis/online?sequenz=tabelleErgebnis&selectionname=61111-0001&startjahr=1991#abreadcrumb (same source as for car cost inflation in google drive)
+//		TODO the following is incorrect and should be 119.3 / 103.1; fortunately this also results in 1.16; if we change price reference years we have to use the division instead of substraction!
 //		Verbraucherpreisindex 2021 to 2024: 103.1 to 119.3 = 16.2 = inflationFactor of 1.16
 //		pt distance cost 2021: cost = (m*distance + b) / inflationFactor = m * inflationFactor * distance + b * inflationFactor
 //		ergo: slope2021 = slope2024/inflationFactor and intercept2021 = intercept2024/inflationFactor
